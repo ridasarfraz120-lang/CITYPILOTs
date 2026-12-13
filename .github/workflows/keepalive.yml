@@ -1,0 +1,14 @@
+# Pings the API every 10 minutes so a sleeping Railway service is awake when someone opens the site.
+# Setup: GitHub repo > Settings > Secrets and variables > Actions > Variables > add API_URL = https://YOUR-API.up.railway.app
+name: keep-alive
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    if: ${{ vars.API_URL != '' }}
+    steps:
+      - name: Ping the API
+        run: curl --fail --silent --show-error --max-time 60 --retry 2 "${{ vars.API_URL }}/api/ping"

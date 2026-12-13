@@ -1,0 +1,14 @@
+/* Design tokens.
+   Theme colours (--bg --pn --pn2 --fg --mu --bd --ok --bad --ac --acfg --stage) are set at runtime by lib/themes.ts; the values here are the fallbacks.
+   The road-sign colours below are fixed: they come from the map itself (asphalt, concrete, sign green, lane-marking yellow). */
+:root{
+  --bg:#e3e6e1;--pn:#f5f6f3;--pn2:#eaede8;--fg:#171d21;--mu:#46514c;--bd:#bcc2ba;--ok:#14612f;--bad:#a3301c;--ac:#0b6b4f;--acfg:#ffffff;--stage:#1f2427;
+  --shadow:0 8px 28px rgba(23,29,33,.22);
+  --mk:#f4c20d;--mk-ink:#171d21;                                   /* lane-marking yellow: current tab, selected row, truck. Always with dark ink on top. */
+  --bar:#1b2023;--bar-fg:#eef0ec;--bar-mu:#b4bdb7;--bar-line:rgba(238,240,236,.3);   /* asphalt: top bar and the dispatch road */
+  --font-ui:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-display:"IBM Plex Sans Condensed","IBM Plex Sans",system-ui,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  --r-panel:6px;--r-ctl:3px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#14181a;--pn:#1c2226;--pn2:#242b30;--fg:#eaede8;--mu:#a9b3ad;--bd:#3a4349;--ok:#74de90;--bad:#f4a08c;--stage:#0e1113;--shadow:0 8px 28px rgba(0,0,0,.55)}}

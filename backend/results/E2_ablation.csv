@@ -1,0 +1,4 @@
+variant,nodes_mean,ci95,vs_full_pct
+full (MST + entry leg + min-cost scale),83.83333333333333,24.200692094679262,0.0
+w/o entry leg (MST of stops only),354.8333333333333,63.94113356438985,323.3
+w/o tree term (farthest stop only),407.9,80.95616506313473,386.6

@@ -1,0 +1,344 @@
+{
+ "stamp": "Asjid Siddique (511847) | Ibrahim Masood (511880)",
+ "data": {
+  "rival_type": "interceptor",
+  "rival_depth": 3,
+  "slip": 0.12,
+  "weights": {
+   "race_lead": 3.0,
+   "keep_away": 1.0,
+   "progress": 1.0,
+   "mobility": 0.5
+  },
+  "rival_weights": {
+   "race_lead": 3.0,
+   "keep_away": 0.0,
+   "progress": 0.0,
+   "mobility": 0.0
+  },
+  "pruning": [
+   {
+    "depth": 2,
+    "minimax_nodes": 4,
+    "alphabeta_no_ordering": 4,
+    "alphabeta_our_ordering": 4,
+    "saved_pct_no_ordering": 0.0,
+    "saved_pct_our_ordering": 0.0,
+    "root_value": 6.0
+   },
+   {
+    "depth": 3,
+    "minimax_nodes": 8,
+    "alphabeta_no_ordering": 8,
+    "alphabeta_our_ordering": 7,
+    "saved_pct_no_ordering": 0.0,
+    "saved_pct_our_ordering": 12.5,
+    "root_value": 9.0
+   },
+   {
+    "depth": 4,
+    "minimax_nodes": 20,
+    "alphabeta_no_ordering": 20,
+    "alphabeta_our_ordering": 14,
+    "saved_pct_no_ordering": 0.0,
+    "saved_pct_our_ordering": 30.0,
+    "root_value": 5.0
+   },
+   {
+    "depth": 5,
+    "minimax_nodes": 38,
+    "alphabeta_no_ordering": 33,
+    "alphabeta_our_ordering": 22,
+    "saved_pct_no_ordering": 13.2,
+    "saved_pct_our_ordering": 42.1,
+    "root_value": 8.5
+   },
+   {
+    "depth": 6,
+    "minimax_nodes": 89,
+    "alphabeta_no_ordering": 69,
+    "alphabeta_our_ordering": 41,
+    "saved_pct_no_ordering": 22.5,
+    "saved_pct_our_ordering": 53.9,
+    "root_value": 4.5
+   }
+  ],
+  "summary": {
+   "setting": "slip=0.12",
+   "games": 40,
+   "win_rate": 0.65,
+   "win_ci": [
+    0.495,
+    0.779
+   ],
+   "draw_rate": 0.0,
+   "draw_ci": [
+    0.0,
+    0.088
+   ],
+   "loss_rate": 0.35,
+   "loss_ci": [
+    0.221,
+    0.505
+   ],
+   "avg_turns": 6.1,
+   "avg_slips_replans": 0.47,
+   "games_with_replan": 16,
+   "replan_rate": 0.4,
+   "total_replans": 19,
+   "replans_per_game_ci": [
+    0.475,
+    0.277,
+    0.673
+   ]
+  },
+  "by_slip": [
+   {
+    "setting": "slip=0.0",
+    "games": 40,
+    "win_rate": 1.0,
+    "win_ci": [
+     0.912,
+     1.0
+    ],
+    "draw_rate": 0.0,
+    "draw_ci": [
+     0.0,
+     0.088
+    ],
+    "loss_rate": 0.0,
+    "loss_ci": [
+     0.0,
+     0.088
+    ],
+    "avg_turns": 6.0,
+    "avg_slips_replans": 0.0,
+    "slip": 0.0
+   },
+   {
+    "setting": "slip=0.12",
+    "games": 40,
+    "win_rate": 0.65,
+    "win_ci": [
+     0.495,
+     0.779
+    ],
+    "draw_rate": 0.0,
+    "draw_ci": [
+     0.0,
+     0.088
+    ],
+    "loss_rate": 0.35,
+    "loss_ci": [
+     0.221,
+     0.505
+    ],
+    "avg_turns": 6.1,
+    "avg_slips_replans": 0.47,
+    "slip": 0.12
+   },
+   {
+    "setting": "slip=0.3",
+    "games": 40,
+    "win_rate": 0.25,
+    "win_ci": [
+     0.142,
+     0.402
+    ],
+    "draw_rate": 0.0,
+    "draw_ci": [
+     0.0,
+     0.088
+    ],
+    "loss_rate": 0.75,
+    "loss_ci": [
+     0.598,
+     0.858
+    ],
+    "avg_turns": 6.15,
+    "avg_slips_replans": 1.23,
+    "slip": 0.3
+   }
+  ],
+  "by_agent_depth": [
+   {
+    "setting": "our depth 1",
+    "games": 40,
+    "win_rate": 0.65,
+    "win_ci": [
+     0.495,
+     0.779
+    ],
+    "draw_rate": 0.0,
+    "draw_ci": [
+     0.0,
+     0.088
+    ],
+    "loss_rate": 0.35,
+    "loss_ci": [
+     0.221,
+     0.505
+    ],
+    "avg_turns": 6.1,
+    "avg_slips_replans": 0.47,
+    "agent_depth": 1
+   },
+   {
+    "setting": "our depth 2",
+    "games": 40,
+    "win_rate": 0.65,
+    "win_ci": [
+     0.495,
+     0.779
+    ],
+    "draw_rate": 0.0,
+    "draw_ci": [
+     0.0,
+     0.088
+    ],
+    "loss_rate": 0.35,
+    "loss_ci": [
+     0.221,
+     0.505
+    ],
+    "avg_turns": 6.1,
+    "avg_slips_replans": 0.47,
+    "agent_depth": 2
+   },
+   {
+    "setting": "our depth 3",
+    "games": 40,
+    "win_rate": 0.65,
+    "win_ci": [
+     0.495,
+     0.779
+    ],
+    "draw_rate": 0.0,
+    "draw_ci": [
+     0.0,
+     0.088
+    ],
+    "loss_rate": 0.35,
+    "loss_ci": [
+     0.221,
+     0.505
+    ],
+    "avg_turns": 6.1,
+    "avg_slips_replans": 0.47,
+    "agent_depth": 3
+   },
+   {
+    "setting": "our depth 4",
+    "games": 40,
+    "win_rate": 0.65,
+    "win_ci": [
+     0.495,
+     0.779
+    ],
+    "draw_rate": 0.0,
+    "draw_ci": [
+     0.0,
+     0.088
+    ],
+    "loss_rate": 0.35,
+    "loss_ci": [
+     0.221,
+     0.505
+    ],
+    "avg_turns": 6.1,
+    "avg_slips_replans": 0.47,
+    "agent_depth": 4
+   }
+  ],
+  "tuning": [
+   {
+    "race_lead": 1.0,
+    "keep_away": 0.5,
+    "progress": 0.5,
+    "mobility": 0.0,
+    "win_rate": 0.6666666666666666,
+    "loss_rate": 0.3333333333333333,
+    "avg_turns": 6.0
+   },
+   {
+    "race_lead": 1.0,
+    "keep_away": 0.5,
+    "progress": 0.5,
+    "mobility": 0.5,
+    "win_rate": 0.6666666666666666,
+    "loss_rate": 0.3333333333333333,
+    "avg_turns": 6.0
+   },
+   {
+    "race_lead": 1.0,
+    "keep_away": 0.5,
+    "progress": 1.5,
+    "mobility": 0.0,
+    "win_rate": 0.6666666666666666,
+    "loss_rate": 0.3333333333333333,
+    "avg_turns": 6.0
+   },
+   {
+    "race_lead": 1.0,
+    "keep_away": 0.5,
+    "progress": 1.5,
+    "mobility": 0.5,
+    "win_rate": 0.6666666666666666,
+    "loss_rate": 0.3333333333333333,
+    "avg_turns": 6.0
+   },
+   {
+    "race_lead": 1.0,
+    "keep_away": 1.5,
+    "progress": 0.5,
+    "mobility": 0.5,
+    "win_rate": 0.6666666666666666,
+    "loss_rate": 0.3333333333333333,
+    "avg_turns": 6.0
+   },
+   {
+    "race_lead": 1.0,
+    "keep_away": 1.5,
+    "progress": 1.5,
+    "mobility": 0.0,
+    "win_rate": 0.6666666666666666,
+    "loss_rate": 0.3333333333333333,
+    "avg_turns": 6.0
+   },
+   {
+    "race_lead": 1.0,
+    "keep_away": 1.5,
+    "progress": 1.5,
+    "mobility": 0.5,
+    "win_rate": 0.6666666666666666,
+    "loss_rate": 0.3333333333333333,
+    "avg_turns": 6.0
+   },
+   {
+    "race_lead": 3.0,
+    "keep_away": 0.5,
+    "progress": 0.5,
+    "mobility": 0.0,
+    "win_rate": 0.6666666666666666,
+    "loss_rate": 0.3333333333333333,
+    "avg_turns": 6.0
+   }
+  ],
+  "tuning_best": {
+   "race_lead": 1.0,
+   "keep_away": 0.5,
+   "progress": 0.5,
+   "mobility": 0.0,
+   "win_rate": 0.6666666666666666,
+   "loss_rate": 0.3333333333333333,
+   "avg_turns": 6.0
+  },
+  "seconds": 0.23,
+  "features": [
+   "race_lead (rival distance to parcel minus ours)",
+   "keep_away (distance to the rival)",
+   "progress (negative distance to the parcel)",
+   "mobility (free neighbouring cells)"
+  ]
+ }
+}

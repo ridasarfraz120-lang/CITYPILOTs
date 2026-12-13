@@ -1,0 +1,50 @@
+/* Base: reset, type, forms, buttons, panels, dialogs. Flat surfaces, hairline borders, no blur, no gradients. */
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 var(--font-ui);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--font-display);font-weight:600;letter-spacing:0;line-height:1.15;margin:0}
+h3{font-size:22px}h4{margin:16px 0 6px;font-size:15px;font-weight:600;color:var(--fg)}
+a{color:var(--ac);text-underline-offset:2px}code,kbd{font:12.5px var(--font-mono);background:var(--pn2);border:1px solid var(--bd);border-radius:3px;padding:0 5px}
+.mu{color:var(--mu);font-size:13px}.ok{color:var(--ok)}.bad{color:var(--bad)}small{font-size:12px}
+:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+
+/* panels */
+.card,.panel{background:var(--pn);border:1px solid var(--bd);border-radius:var(--r-panel);padding:14px}
+.card.inner{background:var(--pn2);border-radius:var(--r-ctl);margin:8px 0;padding:10px 12px}
+details>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;font-weight:600}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"";flex:none;width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
+details[open]>summary::before{transform:rotate(45deg)}
+details.card>summary{font-size:15px}
+
+/* forms */
+label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0;font-size:14px}label.inl{display:inline-flex;margin:0 8px 0 0;gap:6px}
+input[type=range]{width:100%;accent-color:var(--ac)}input[type=checkbox]{accent-color:var(--ac)}
+input[type=text],input[type=number],input[type=password],select,textarea{width:100%;padding:6px 8px;border:1px solid color-mix(in srgb,var(--fg) 30%,var(--bd));border-radius:var(--r-ctl);background:var(--pn);color:var(--fg);font:inherit}
+textarea{resize:vertical}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+/* buttons: outline by default, filled sign green for the one main action */
+button{font:inherit;font-weight:500;padding:6px 12px;border:1px solid color-mix(in srgb,var(--fg) 38%,var(--bd));border-radius:var(--r-ctl);background:var(--pn);color:var(--fg);cursor:pointer;transition:background .12s,border-color .12s}
+button:hover:not(:disabled){background:var(--pn2);border-color:var(--fg)}button:active:not(:disabled){transform:translateY(1px)}
+button.p{background:var(--ac);border-color:var(--ac);color:var(--acfg);font-weight:600}button.p:hover:not(:disabled){background:var(--ac);border-color:var(--ac);filter:brightness(.9)}
+button.on{background:var(--fg);border-color:var(--fg);color:var(--bg)}button:disabled{opacity:.5;cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{padding:3px 11px;border-radius:999px;font-size:13px}.chip[title]{cursor:help}
+.badge{display:inline-block;font-size:12px;line-height:1.5;padding:0 8px;border-radius:999px;background:var(--pn2);border:1px solid var(--bd);color:var(--fg)}.badge.ok{color:var(--ok);border-color:var(--ok)}.badge.bad{color:var(--bad);border-color:var(--bad)}
+
+/* tables and logs */
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:5px 8px;border-bottom:1px solid var(--bd);text-align:right}th{font-weight:600}th:first-child,td:first-child{text-align:left}
+.log{max-height:150px;overflow:auto;font:12.5px/1.55 var(--font-mono)}.log div{border-bottom:1px dashed var(--bd);padding:1px 0}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px}.figs img{width:100%;border-radius:var(--r-ctl);border:1px solid var(--bd);background:#fff}
+.feat{display:grid;grid-template-columns:90px 1fr 38px;gap:6px;align-items:center;font-size:13px;margin:3px 0}.feat-bar{height:8px;background:var(--pn2);border-radius:2px;overflow:hidden}.feat-bar>div{height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--mu);margin-top:8px}.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+
+/* dialogs and toast: the only elements that float, so the only ones with a shadow */
+.modal{position:fixed;inset:0;background:rgba(20,24,26,.6);z-index:60;display:flex;align-items:center;justify-content:center;padding:16px;animation:fade .15s ease-out}
+.modal .card{max-width:640px;width:100%;max-height:86vh;overflow:auto;border-radius:8px;box-shadow:var(--shadow)}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--bar);color:var(--bar-fg);padding:9px 16px;border-radius:var(--r-ctl);z-index:50;box-shadow:var(--shadow)}
+.busy{position:absolute;inset:0;background:rgba(20,24,26,.6);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;z-index:4}
+@keyframes fade{from{opacity:0}}
+
+html[data-anim="off"] *,html[data-anim="off"] *::before,html[data-anim="off"] *::after{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}}
+@media (pointer:coarse){.chip{padding:8px 14px}input[type=range]{height:28px}}

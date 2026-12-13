@@ -1,0 +1,55 @@
+/* The LLM agent page: the dispatch road (the one animated element), the request manifest, and the run log laid out like a waybill. */
+.agentpage{max-width:1280px;margin:0 auto;padding:16px 18px 56px}.agent{display:flex;flex-direction:column;gap:14px}
+.astrip{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* dispatch road */
+.dline{background:var(--bar);color:var(--bar-fg);border-radius:var(--r-panel);padding:14px clamp(40px,6vw,64px) 12px}
+@media (min-width:900px){.dline{position:sticky;top:66px;z-index:10}}
+.dtrack{position:relative;height:108px}
+.road{position:absolute;left:0;right:0;top:48px;height:34px;background:#2a3034;border-top:2px solid #4b545a;border-bottom:2px solid #4b545a}
+.lane,.lanefill{position:absolute;left:0;top:50%;height:3px;margin-top:-1.5px}
+.lane{right:0;background:repeating-linear-gradient(90deg,rgba(244,194,13,.4) 0 16px,transparent 16px 30px)}
+.lanefill{background:var(--mk);transition:width .85s cubic-bezier(.65,0,.35,1)}
+.stop{position:absolute;top:0;width:0}
+.sign{position:absolute;left:-18px;top:0;width:36px;height:36px;display:grid;place-items:center;border-radius:var(--r-ctl);border:2px solid var(--bar-line);background:var(--bar);color:var(--bar-mu);transition:background .3s,color .3s,border-color .3s}
+.sign::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:10px;margin-left:-1px;background:var(--bar-line)}
+.stop.done .sign{background:var(--ac);border-color:#fff;color:#fff}.stop.active .sign{background:var(--mk);border-color:var(--mk);color:var(--mk-ink)}.stop.fail .sign{background:var(--bad);border-color:#fff;color:#fff}
+.slab{position:absolute;top:88px;left:0;transform:translateX(-50%);font-size:14px;color:var(--bar-mu);white-space:nowrap}.stop.active .slab,.stop.done .slab{color:var(--bar-fg);font-weight:600}
+.truck{position:absolute;top:52px;width:44px;margin-left:-22px;color:var(--mk);transition:left .85s cubic-bezier(.65,0,.35,1)}.truck svg{display:block;overflow:visible}.truck.idle svg{animation:bob 1.3s ease-in-out infinite}
+.wheel{transform-box:fill-box;transform-origin:center}.moving .wheel{animation:spin .45s linear infinite}
+.dstatus{display:flex;align-items:center;gap:10px;margin-top:6px;min-height:22px;font-size:14px;color:var(--bar-mu)}
+.sweep{position:relative;flex:none;display:inline-block;width:48px;height:3px;background:var(--bar-line);overflow:hidden}.sweep::after{content:"";position:absolute;top:0;bottom:0;left:0;width:40%;background:var(--mk);animation:sweep 1s ease-in-out infinite}
+.tlbox .sweep{background:var(--bd)}
+
+/* layout */
+.agrid{display:grid;grid-template-columns:1fr;gap:18px;align-items:start}@media (min-width:980px){.agrid{grid-template-columns:minmax(330px,410px) minmax(0,1fr)}}
+.aside{display:flex;flex-direction:column;gap:14px;min-width:0}.amain{min-width:0}.ahead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
+.panel summary{font-size:16px}.panel details summary{font-size:14px;font-weight:500;color:var(--mu)}
+
+/* request manifest: ruled rows, no cards */
+.reqlist{max-height:440px;overflow:auto;border-top:1px solid var(--bd)}
+.req{display:grid;grid-template-columns:54px 1fr auto;gap:10px;align-items:center;padding:10px 8px;border-bottom:1px solid var(--bd)}
+.req.sel{background:var(--pn2);box-shadow:inset 4px 0 0 var(--mk)}
+.rid{font-size:12px;color:var(--mu);line-height:1.3}.rid b{display:block;font:600 22px/1 var(--font-display);color:var(--fg)}
+.rbody{display:flex;flex-direction:column;gap:4px;align-items:flex-start;min-width:0}.rt{font-size:14px;line-height:1.35}
+.toolgrid{margin-top:8px}.tool{border-top:1px solid var(--bd);padding:8px 0}.targs{margin-top:4px;font-size:13px}
+
+/* run log: a waybill, steps numbered because they really are a sequence */
+.empty{padding:26px 2px;max-width:54ch;color:var(--mu)}.empty b{display:block;font:600 24px var(--font-display);color:var(--fg);margin-bottom:4px}.empty p{margin:0}
+.tlcap{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;border-bottom:2px solid var(--fg);padding-bottom:6px}.tlcap b{font:600 22px var(--font-display)}
+.tlstep{padding:14px 0;border-bottom:1px solid var(--bd);animation:in .25s ease-out both}.tlhead{display:flex;gap:10px;align-items:center}.tlhead b{font-size:16px}
+.num{display:grid;place-items:center;width:24px;height:24px;border-radius:2px;background:var(--fg);color:var(--bg);font-size:13px;font-weight:700}
+.tlbox{margin:8px 0 0 34px}.tlbox>summary,.tlbox details>summary{font-size:13.5px;font-weight:500;color:var(--mu)}
+.rowline{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.act{font:600 18px var(--font-display)}
+.thought{margin:6px 0 10px;font-size:16px;line-height:1.5}.caret{display:inline-block;width:2px;height:1em;background:var(--fg);margin-left:2px;vertical-align:-2px;animation:blink .8s steps(1) infinite}
+.wait{display:flex;align-items:center;gap:12px;color:var(--mu)}
+.code{font:12.5px/1.55 ui-monospace,Menlo,Consolas,monospace;background:var(--pn2);border:1px solid var(--bd);border-radius:var(--r-ctl);padding:8px 10px;margin:6px 0;white-space:pre-wrap;word-break:break-word;max-height:240px;overflow:auto}.obsb{border-left:4px solid var(--ac)}
+.verdict{padding:8px 12px;background:var(--pn2);border-left:4px solid var(--ok)}.verdict.badbox{border-left-color:var(--bad);animation:nudge .4s}
+.okline{display:inline-flex;align-items:center;gap:8px}.tick{fill:none;stroke:var(--ok);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:18;stroke-dashoffset:18;animation:draw .45s .1s ease-out forwards}
+.card.final{display:flex;flex-direction:column;gap:4px;margin-top:16px;border-left:6px solid var(--ok)}.card.final b{font:600 22px var(--font-display)}.card.final p{margin:4px 0}
+.card.handoff{margin-top:12px;border-left:6px solid var(--mk)}.card.handoff b{font:600 22px var(--font-display)}.card.handoff p{margin:4px 0 12px}
+.spec{display:grid;grid-template-columns:max-content 1fr;gap:4px 18px;margin:10px 0}.spec dt{color:var(--mu)}.spec dd{margin:0;font-weight:600}
+
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes bob{50%{transform:translateY(-2px)}}@keyframes sweep{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+@keyframes in{from{opacity:0;transform:translateY(5px)}}@keyframes nudge{20%{transform:translateX(-5px)}50%{transform:translateX(4px)}80%{transform:translateX(-2px)}}@keyframes blink{50%{opacity:0}}@keyframes draw{to{stroke-dashoffset:0}}
+@media (max-width:560px){.slab{font-size:12px}.dstatus{font-size:13px}}

@@ -1,0 +1,8 @@
+# Asjid Siddique (511847) | Ibrahim Masood (511880)
+id,rule,kind
+a,Delivery slot lies inside the parcel's time window,unary
+b,Fragile / cold-chain / hazmat parcels only go to vehicles that can carry that class,unary
+c,Parcels of one vehicle in one slot weigh at most the vehicle capacity,global (sum)
+d,"Two parcels of the same vehicle are at most (gap + 0.4) slots apart in driving cost (cost(a,b) from the OEL planner)",binary
+e,At most 3 vehicles load at the depot in the same slot,global (count)
+f,Twist rule (fuel): a vehicle has fuel for a limited number of deliveries per day,global (count)

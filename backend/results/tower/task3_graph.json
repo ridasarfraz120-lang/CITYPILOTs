@@ -1,0 +1,102 @@
+{
+ "stamp": "Asjid Siddique (511847) | Ibrahim Masood (511880)",
+ "data": {
+  "nodes": [
+   {
+    "id": "Weather",
+    "states": [
+     "clear",
+     "rain"
+    ]
+   },
+   {
+    "id": "RushHour",
+    "states": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "id": "Zone",
+    "states": [
+     "north-west",
+     "north",
+     "north-east",
+     "west",
+     "centre",
+     "east",
+     "south-west",
+     "south",
+     "south-east"
+    ]
+   },
+   {
+    "id": "SchoolZone",
+    "states": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "id": "Festival",
+    "states": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "id": "Congestion",
+    "states": [
+     "low",
+     "medium",
+     "high"
+    ]
+   },
+   {
+    "id": "Delay",
+    "states": [
+     "no",
+     "yes"
+    ]
+   }
+  ],
+  "edges": [
+   {
+    "from": "Zone",
+    "to": "SchoolZone"
+   },
+   {
+    "from": "Zone",
+    "to": "Festival"
+   },
+   {
+    "from": "Weather",
+    "to": "Congestion"
+   },
+   {
+    "from": "RushHour",
+    "to": "Congestion"
+   },
+   {
+    "from": "Zone",
+    "to": "Congestion"
+   },
+   {
+    "from": "Weather",
+    "to": "Delay"
+   },
+   {
+    "from": "Congestion",
+    "to": "Delay"
+   },
+   {
+    "from": "SchoolZone",
+    "to": "Delay"
+   },
+   {
+    "from": "Festival",
+    "to": "Delay"
+   }
+  ]
+ }
+}

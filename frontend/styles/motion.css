@@ -1,0 +1,104 @@
+/* Motion and PWA styles: entrance animations, aurora hero, shine, progress bar, install card.
+   Everything is switched off for people who ask for reduced motion. */
+@keyframes mFadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes mPop{0%{opacity:0;transform:scale(.88)}60%{transform:scale(1.04)}100%{opacity:1;transform:scale(1)}}
+@keyframes mSheet{0%{opacity:0;transform:translateY(40px) scale(.97)}100%{opacity:1;transform:none}}
+@keyframes mFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes mFlow{0%{background-position:0% 50%}100%{background-position:300% 50%}}
+@keyframes mAurora{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(6%,-8%,0) scale(1.15)}100%{transform:translate3d(-4%,6%,0) scale(1)}}
+@keyframes mPing{0%{transform:scale(1);opacity:.7}100%{transform:scale(2.6);opacity:0}}
+@keyframes mShine{0%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
+@keyframes mDash{to{background-position:-48px 0}}
+
+/* ---- header ---- */
+.appsw{animation:mFadeUp .5s cubic-bezier(.2,.8,.2,1) both}
+.appsw::after{background-size:300% 100%;animation:mFlow 9s linear infinite}
+.appsw .abrand img{animation:mFloat 5s ease-in-out infinite}
+.appsw nav button{animation:mFadeUp .55s cubic-bezier(.2,.8,.2,1) both}
+.appsw nav button:nth-child(1){animation-delay:.05s}.appsw nav button:nth-child(2){animation-delay:.12s}.appsw nav button:nth-child(3){animation-delay:.19s}.appsw nav button:nth-child(4){animation-delay:.26s}
+.appsw nav button{position:relative;overflow:hidden}
+.appsw nav button::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);transform:translateX(-130%);pointer-events:none}
+.appsw nav button:hover::after{animation:mShine .7s ease}
+.appsw nav button.on .ai{animation:mPop .5s cubic-bezier(.2,.9,.3,1.2) both}
+.appsw .atools{margin-left:auto;display:flex;align-items:center;gap:10px}
+.appsw .adot{display:inline-flex;align-items:center;gap:7px;font:500 12px var(--font-ui);color:#9fb0e6;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+.appsw .adot i{position:relative;width:8px;height:8px;border-radius:50%;background:#22c55e}.appsw .adot i::after{content:"";position:absolute;inset:0;border-radius:50%;background:#22c55e;animation:mPing 1.8s ease-out infinite}
+.appsw .adot.off i,.appsw .adot.off i::after{background:#ef4444}
+.appsw .ainstall{display:inline-flex;align-items:center;gap:7px;border-radius:10px;border:0;color:#fff;font:600 13px var(--font-ui);background:linear-gradient(90deg,#6366f1,#8b5cf6 55%,#f97316);box-shadow:0 8px 18px -8px #8b5cf6;position:relative;overflow:hidden}
+.appsw .ainstall:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 12px 22px -8px #8b5cf6;background:linear-gradient(90deg,#6366f1,#8b5cf6 55%,#f97316)}
+
+/* ---- Home: aurora hero, staggered cards ---- */
+.hhero{position:relative;overflow:hidden;animation:mFadeUp .6s cubic-bezier(.2,.8,.2,1) both}
+.hhero::before,.hhero::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;filter:blur(70px);opacity:.5;pointer-events:none;animation:mAurora 14s ease-in-out infinite alternate}
+.hhero::before{right:-120px;top:-180px;background:#f97316}.hhero::after{left:-140px;bottom:-220px;background:#a855f7;animation-delay:-6s}
+.hhero>*{position:relative;z-index:1}
+.hhero .eyebrow img,.hhero .eyebrow svg{animation:mFloat 5s ease-in-out infinite}
+.pcards .pcard,.pcard,.flowrow .fl{animation:mFadeUp .6s cubic-bezier(.2,.8,.2,1) both}
+.pcards .pcard:nth-child(1){animation-delay:.15s}.pcards .pcard:nth-child(2){animation-delay:.25s}.pcards .pcard:nth-child(3){animation-delay:.35s}
+.flowrow .fl:nth-child(1){animation-delay:.1s}.flowrow .fl:nth-child(3){animation-delay:.2s}.flowrow .fl:nth-child(5){animation-delay:.3s}.flowrow .fl:nth-child(7){animation-delay:.4s}.flowrow .fl:nth-child(9){animation-delay:.5s}
+.pcard,.fl{transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.pcard:hover,.fl:hover{transform:translateY(-6px);box-shadow:0 22px 38px -20px rgba(59,29,138,.55)}
+.pbtn{position:relative;overflow:hidden}.pbtn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.4) 50%,transparent 65%);transform:translateX(-130%)}.pbtn:hover::after{animation:mShine .8s ease}
+.flarrow{background:repeating-linear-gradient(90deg,currentColor 0 6px,transparent 6px 12px);background-size:48px 100%;animation:mDash 1.4s linear infinite}
+
+/* ---- Control Tower and agent: panels rise in ---- */
+.tabpane>*{animation:mFadeUp .45s cubic-bezier(.2,.8,.2,1) both}
+.tabpane>*:nth-child(2){animation-delay:.07s}.tabpane>*:nth-child(3){animation-delay:.14s}.tabpane>*:nth-child(4){animation-delay:.2s}
+.tnav button{transition:transform .2s,box-shadow .2s}.tnav button:hover{transform:translateY(-2px)}
+
+/* ---- progress bar, offline banner, update toast ---- */
+.navprog{position:fixed;left:0;right:0;top:0;height:3px;z-index:200;pointer-events:none;transition:opacity .2s}
+.navprog i{display:block;height:100%;background:linear-gradient(90deg,#6366f1,#14b8a6,#f97316);box-shadow:0 0 10px rgba(99,102,241,.8);transition:width .15s ease-out}
+.offbanner{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:180;display:flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:#7f1d1d;color:#fff;font:600 13px var(--font-ui);box-shadow:0 14px 30px -12px rgba(0,0,0,.6);animation:mPop .45s cubic-bezier(.2,.9,.3,1.2) both}
+.offbanner.back{background:#166534}
+.updtoast{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:190;display:flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:0;cursor:pointer;color:#fff;font:600 13.5px var(--font-ui);background:linear-gradient(90deg,#6366f1,#8b5cf6);box-shadow:0 16px 32px -12px #6366f1;animation:mPop .45s cubic-bezier(.2,.9,.3,1.2) both}
+
+/* ---- install card ---- */
+.pwacard{position:fixed;right:20px;bottom:20px;z-index:150;width:min(400px,calc(100vw - 24px));padding:20px;border-radius:24px;color:#fff;overflow:hidden;background:linear-gradient(145deg,#0b1030,#1f2a5a 55%,#3b1d8a);border:1px solid rgba(255,255,255,.18);box-shadow:0 30px 60px -20px rgba(0,0,0,.7);animation:mSheet .6s cubic-bezier(.2,.8,.2,1) both;font-family:var(--font-ui)}
+.pwacard .pwaglow{position:absolute;right:-50px;top:-50px;width:170px;height:170px;border-radius:50%;background:#f97316;opacity:.28;filter:blur(46px);pointer-events:none}
+.pwacard .pwax{position:absolute;right:12px;top:8px;border:0;background:transparent;color:#aab4e4;font-size:24px;line-height:1;cursor:pointer;box-shadow:none}
+.pwacard .pwahead{display:flex;align-items:center;gap:14px;position:relative}
+.pwacard .pwahead img{border-radius:16px;animation:mFloat 4.5s ease-in-out infinite;box-shadow:0 10px 24px -8px #6d28d9}
+.pwacard .pwahead b{display:block;font:700 18px var(--font-display)}.pwacard .pwahead small{color:#aab4e4;font-size:13px}
+.pwacard ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:9px;position:relative}
+.pwacard li{display:flex;align-items:center;gap:10px;font-size:13.5px;color:#dfe5ff}
+.pwacard li i{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;font-style:normal;font-size:14px;color:#0b1030;flex:none}
+.pwacard .pwago{position:relative;overflow:hidden;width:100%;margin-top:16px;padding:12px;border:0;border-radius:14px;color:#fff;font:700 15px var(--font-ui);cursor:pointer;background:linear-gradient(90deg,#6366f1,#8b5cf6 55%,#f97316);box-shadow:0 14px 26px -12px #8b5cf6}
+.pwacard .pwago::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);animation:mShine 2.6s ease-in-out infinite}
+.pwacard .pwahow{margin-top:14px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.1);font-size:13px;line-height:1.55;display:grid;gap:3px}
+.pwacard .pwafoot{display:flex;justify-content:space-between;margin-top:10px;position:relative}
+.pwacard .pwafoot button{border:0;background:transparent;color:#aab4e4;font-size:12.5px;padding:5px 8px;border-radius:8px;cursor:pointer;box-shadow:none}.pwacard .pwafoot button:hover{background:rgba(255,255,255,.1);color:#fff}
+@media (max-width:640px){.pwacard{right:8px;left:8px;bottom:8px;width:auto}}
+@media (display-mode:standalone){.appsw{height:calc(52px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top)}}
+
+@media (prefers-reduced-motion:reduce){
+  .appsw,.appsw *,.hhero,.hhero::before,.hhero::after,.pcard,.fl,.tabpane>*,.flarrow,.pwacard,.pwacard *,.offbanner,.updtoast{animation:none!important}
+}
+
+/* ---- connection badge, banner ---- */
+.netbox{position:relative}
+.appsw .adot{cursor:pointer;font:500 12px var(--font-ui)}
+.appsw .adot small{opacity:.75;font-size:11px}
+.appsw .adot em{font-style:normal;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#0b1030;background:#fbbf24;border-radius:6px;padding:1px 5px}
+.appsw .adot.slow,.appsw .adot.waking{color:#fde68a;border-color:rgba(251,191,36,.45)}
+.appsw .adot.slow i,.appsw .adot.slow i::after,.appsw .adot.waking i,.appsw .adot.waking i::after{background:#fbbf24}
+.appsw .adot.offline{color:#fecaca;border-color:rgba(239,68,68,.5)}
+.appsw .adot.offline i,.appsw .adot.offline i::after{background:#ef4444}
+.netpop{position:absolute;right:0;top:calc(100% + 10px);z-index:300;width:300px;padding:14px;border-radius:16px;color:#e8ecff;font-family:var(--font-ui);background:linear-gradient(160deg,#0b1030,#1f2a5a);border:1px solid rgba(255,255,255,.16);box-shadow:0 24px 48px -16px rgba(0,0,0,.7);animation:mPop .3s cubic-bezier(.2,.9,.3,1.2) both}
+.netpop b{font:700 15px var(--font-display)}
+.netpop dl{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;margin:10px 0;font-size:12.5px}.netpop dt{color:#9fb0e6}.netpop dd{margin:0;text-align:right}
+.netpop .netrow{display:flex;align-items:center;justify-content:space-between;font-size:13px;margin-top:6px}
+.netpop .seg{display:flex;background:rgba(255,255,255,.08);border-radius:10px;padding:2px}
+.netpop .seg button,.netpop .netacts button{border:0;color:#cfd8ff;background:transparent;border-radius:8px;padding:4px 10px;font:600 12px var(--font-ui);cursor:pointer;box-shadow:none}
+.netpop .seg button.on{background:#6366f1;color:#fff}
+.netpop .nethint{display:block;margin-top:8px;color:#9fb0e6;font-size:11.5px;line-height:1.45}
+.netpop .netacts{display:flex;gap:8px;margin-top:10px}.netpop .netacts button{flex:1;background:rgba(255,255,255,.1);padding:7px}.netpop .netacts button:hover{background:rgba(255,255,255,.18)}
+.netpop .nettest{display:block;margin-top:8px;color:#fde68a}
+.netbanner{position:fixed;left:50%;top:76px;transform:translateX(-50%);z-index:170;display:flex;align-items:center;gap:8px;max-width:min(92vw,560px);padding:9px 16px;border-radius:14px;background:#78350f;color:#fff;font:600 13px/1.35 var(--font-ui);box-shadow:0 14px 30px -12px rgba(0,0,0,.6);animation:mPop .4s cubic-bezier(.2,.9,.3,1.2) both}
+.netbanner.stale{background:#1e3a8a}.netbanner.local{background:#14532d}
+.appsw .adot em.where{background:#a7f3d0}.appsw .adot em.where.cloud{background:#c4b5fd}
+.netpop a{color:#a5b4fc}.netbanner button{margin-left:6px;border:0;border-radius:9px;padding:4px 12px;font:700 12px var(--font-ui);color:#1e3a8a;background:#fff;cursor:pointer}
+
+/* ---- lite mode (weak connection or data saver): no animation, no blur ---- */
+html[data-lite] *,html[data-lite] *::before,html[data-lite] *::after{animation:none!important;transition:none!important;backdrop-filter:none!important}
+html[data-lite] .hhero::before,html[data-lite] .hhero::after{display:none}

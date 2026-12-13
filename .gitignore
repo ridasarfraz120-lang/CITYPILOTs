@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.env.local
+*.log
+.ipynb_checkpoints/
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/.vercel/
+*.tsbuildinfo
+.pytest_cache/
+.DS_Store
+frontend/public/sw.js
+frontend/next-env.d.ts
