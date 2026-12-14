@@ -104,3 +104,12 @@ def test_results_do_not_depend_on_the_python_hash_seed():
             "print(json.dumps([r['on_time'], r['route_cost'], r['interceptions']]))")
     outs = [subprocess.run([sys.executable, "-W", "ignore", "-c", code], capture_output=True, text=True, env={**os.environ, "PYTHONHASHSEED": h}, cwd=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))).stdout.strip().splitlines()[-1] for h in ("1", "2")]
     assert outs[0] == outs[1], outs
+
+
+def test_rival_arena_is_bigger_than_the_7x7_window():
+    """The Control Tower plays on an 11x11 arena cut from the real city; every size is playable and Alpha-Beta still equals Minimax."""
+    for size in (9, 11, 13):
+        rep = RT.rival_report(INST, games=30, max_depth=4, tune_games=2, arena=size)
+        assert rep["arena"] == size and rep["walls"] > 0 and rep["summary"]["games"] == 30
+        assert all(r["alphabeta_no_ordering"] <= r["minimax_nodes"] for r in rep["pruning"])
+        tr = RT.play_trace(INST, seed=2, arena=size); assert tr["window"] == size and tr["frames"][-1].get("event")

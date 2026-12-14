@@ -95,3 +95,12 @@ def test_heuristic_field_is_json_safe_and_agent_stream_works():
     t = c.get("/api/agent/tools").json(); assert {x["name"] for x in t["tools"]} == {"plan_route", "simulate", "fuel_check", "twist_check", "final_answer"} and "plan_route(" in t["system_prompt"]
     s = c.post("/api/agent/stream", json={"request": "Use A* to plan the delivery route.", "level": 1, "validation": True, "seed": 3})
     ev = [__import__("json").loads(l)["event"] for l in s.text.strip().split("\n")]; assert ev[0] == "start" and "llm_wait" in ev and "llm_reply" in ev and ev[-1] == "done"
+
+
+def test_instance_params_follow_the_map():
+    """The sliders / header read these: generated city -> its generator settings; official instance -> measured from the map."""
+    g = c.post("/api/instance/generate", json={"size": 20, "stops": 4, "water": 0.35, "density": 0.13, "names": ["A B"], "ids": ["1000"]}).json()
+    assert g["params"]["size"] == 20 and g["params"]["stops"] == 4 and g["params"]["water"] == 35 and g["params"]["density"] == 13 and g["params"]["seed"] == 1000
+    c.post("/api/instance/use", json={"which": "official"})
+    o = c.get("/api/instance").json()["params"]
+    assert o["from"] == "map" and o["size"] == c.get("/api/instance").json()["rows"] and 0 <= o["water"] <= 100 and o["id_sum"] > 0

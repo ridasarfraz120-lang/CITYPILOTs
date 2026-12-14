@@ -2,10 +2,27 @@
 (algorithms/game); this file runs the experiments the project asks for and gives the city simulation a windowed move.
 """
 import math, random, time
+import numpy as np
 from ..game import rival_game as RG
 from ..game.alphabeta import alpha_beta, alpha_beta_best_agent_move, pruning_table
 from ..game.minimax import minimax
 from ..game.play_games import rival_choose_move, play_many, summarise, tune_weights, wilson_ci
+
+
+ARENA_SIZES = (7, 9, 11, 13)
+DEFAULT_ARENA = 11
+
+
+def arena_instance(inst, size=None):
+    """The Control Tower plays on a bigger, harder board than the 7x7 OEL window: a size x size window cut out of the REAL city grid
+    (houses and water become walls), agent and rival start in opposite corners, and walls are only removed if a side cannot reach the parcel."""
+    size = DEFAULT_ARENA if size is None else int(size)
+    if size not in ARENA_SIZES: size = DEFAULT_ARENA
+    codes = np.asarray(inst["terrain_grid"]); size = min(size, *codes.shape)
+    if size == inst["game_window_size"]: return inst
+    from data.official import derive_game_window
+    d = derive_game_window(codes, tuple(inst["start_cell"]), [tuple(x) for x in inst["delivery_stops"]], size=size)
+    return {**inst, **d}
 
 
 def _games(inst):
@@ -14,8 +31,9 @@ def _games(inst):
     return g, rg, tuple(inst["game_agent_start"]), tuple(inst["game_rival_start"])
 
 
-def rival_report(inst, games=40, seed=None, max_depth=5, tune_games=6):
+def rival_report(inst, games=40, seed=None, max_depth=5, tune_games=6, arena=None):
     """Everything Task 1 asks for: nodes per depth, >= 30 games with 95% CIs, replanning, and the weight tuning experiment."""
+    inst = arena_instance(inst, arena)
     g, rg, a0, r0 = _games(inst); seed = seed if seed is not None else sum(int(c) for _, c in inst["group_members"])
     t0 = time.time(); table = pruning_table(g, a0, r0, max_depth)
     slip = inst["slip_probability"]
@@ -32,7 +50,7 @@ def rival_report(inst, games=40, seed=None, max_depth=5, tune_games=6):
         o, t, sl = play_many(g, rg, a0, r0, games, slip, seed, d, inst["rival_depth_limit"])
         row = summarise(f"our depth {d}", o, t, sl); row["agent_depth"] = d; by_depth.append(row)
     tuning = tune_weights(g.window_size, g.parcel_cell, g.blocked_cells, rg, a0, r0, slip, seed + 1, 3, inst["rival_depth_limit"], games=tune_games)
-    return {"rival_type": inst["rival_type"], "rival_depth": inst["rival_depth_limit"], "slip": slip, "weights": inst["evaluation_weights"],
+    return {"arena": g.window_size, "walls": len(g.blocked_cells), "rival_type": inst["rival_type"], "rival_depth": inst["rival_depth_limit"], "slip": slip, "weights": inst["evaluation_weights"],
             "rival_weights": RG.RIVAL_TYPE_WEIGHTS[inst["rival_type"]], "pruning": table, "summary": main, "by_slip": by_slip, "by_agent_depth": by_depth,
             "tuning": tuning[:8], "tuning_best": tuning[0], "seconds": round(time.time() - t0, 2),
             "features": ["race_lead (rival distance to parcel minus ours)", "keep_away (distance to the rival)", "progress (negative distance to the parcel)", "mobility (free neighbouring cells)"]}
@@ -43,8 +61,9 @@ def _mean_ci(xs):
     return [round(m, 3), round(m - h, 3), round(m + h, 3)]
 
 
-def play_trace(inst, seed=1, slip=None, depth=3):
+def play_trace(inst, seed=1, slip=None, depth=3, arena=None):
     """One game, move by move, for the dashboard animation."""
+    inst = arena_instance(inst, arena)
     g, rg, a, r = _games(inst); slip = inst["slip_probability"] if slip is None else slip; rng = random.Random(seed)
     frames = [{"turn": 0, "agent": list(a), "rival": list(r), "event": "start"}]
     for turn in range(1, 41):

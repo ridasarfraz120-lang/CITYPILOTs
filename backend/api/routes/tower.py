@@ -94,14 +94,14 @@ def schedule():
 
 # ---------------- Task 1 ----------------
 @router.get("/api/tower/rival/report")
-def rival_report(games: int = 40):
+def rival_report(games: int = 40, arena: int = RT.DEFAULT_ARENA):
     inst = current()
-    return stamped(cached(("rival", games), lambda: RT.rival_report(inst, games=max(30, min(100, games)), max_depth=6)))
+    return stamped(cached(("rival", games, arena), lambda: RT.rival_report(inst, games=max(30, min(100, games)), max_depth=6, arena=arena)))
 
 
 @router.get("/api/tower/rival/trace")
-def rival_trace(seed: int = 1, slip: float | None = None):
-    return stamped(RT.play_trace(current(), seed=seed, slip=slip))
+def rival_trace(seed: int = 1, slip: float | None = None, arena: int = RT.DEFAULT_ARENA):
+    return stamped(RT.play_trace(current(), seed=seed, slip=slip, arena=arena))
 
 
 # ---------------- Task 2 ----------------
