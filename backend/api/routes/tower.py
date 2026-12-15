@@ -94,7 +94,6 @@ def schedule():
 
 # ---------------- Task 1 ----------------
 @router.get("/api/tower/rival/report")
-<<<<<<< HEAD
 def rival_report(games: int = 40, arena: int = RT.DEFAULT_ARENA, rival: str = ""):
     inst = current(); rv = rival if rival in RT.RIVAL_TYPES else ""
     return stamped(cached(("rival", games, arena, rv), lambda: RT.rival_report(inst, games=max(30, min(100, games)), max_depth=6, arena=arena, rival_type=rv or None)))
@@ -114,16 +113,6 @@ def rival_run(games: int = 40, arena: int = RT.DEFAULT_ARENA, rival: str = ""):
     def gen():
         for e in RT.stream_games(inst, games=games, arena=arena, rival_type=rival or None): yield json.dumps(e) + "\n"
     return StreamingResponse(gen(), media_type="application/x-ndjson", headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
-=======
-def rival_report(games: int = 40, arena: int = RT.DEFAULT_ARENA):
-    inst = current()
-    return stamped(cached(("rival", games, arena), lambda: RT.rival_report(inst, games=max(30, min(100, games)), max_depth=6, arena=arena)))
-
-
-@router.get("/api/tower/rival/trace")
-def rival_trace(seed: int = 1, slip: float | None = None, arena: int = RT.DEFAULT_ARENA):
-    return stamped(RT.play_trace(current(), seed=seed, slip=slip, arena=arena))
->>>>>>> origin/main
 
 
 # ---------------- Task 2 ----------------
@@ -138,7 +127,6 @@ def _csp_instances(t):
     return daily, stress, seed
 
 
-<<<<<<< HEAD
 def _compare_plan(t):
     """The eight solver runs of the comparison table, in order. Used by the cached table and by the live stream, so both show the same rows."""
     S = t.settings; daily, stress, _ = _csp_instances(t); items = []
@@ -167,14 +155,11 @@ def _run_item(t, it, progress=None):
     return row
 
 
-=======
->>>>>>> origin/main
 @router.get("/api/tower/csp/compare")
 def csp_compare():
     t = tower()
 
     def build():
-<<<<<<< HEAD
         items, daily = _compare_plan(t); S = t.settings
         return {"rows": [_run_item(t, it) for it in items], "constraints": C.constraint_table(S, "fuel"), "slot_length": t.L, "max_per_vehicle": FleetCSP(daily, S, t.planner, t.L).max_per}
     return stamped(cached("csp", build))
@@ -249,33 +234,6 @@ def csp_run(mode: str = "solve", instance: str = "daily", method: str = "backtra
     return StreamingResponse(gen(), media_type="application/x-ndjson", headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
 
 
-=======
-        S = t.settings; daily, stress, seed = _csp_instances(t); rows = []
-        for name, parcels, kw in (("daily", daily, {}), ("stress", stress, {"allow_base": 0.9, "max_factor": 1.3})):
-            for method in ("backtracking", "min-conflicts"):
-                csp = FleetCSP(parcels, S, t.planner, t.L, **kw)
-                r = csp.backtracking(node_limit=200000, time_limit=15) if method == "backtracking" else csp.min_conflicts(seed=t.seed, max_steps=40000, time_limit=15)
-                rows.append({"instance": name, "parcels": len(parcels), "method": method, "success": r["success"], "assignments_tried": r["assignments_tried"], "seconds": r["seconds"], "problems": len(csp.check(r["assignment"])) if r["success"] else None})
-        for k in range(40):                                      # an over-constrained day: backtracking proves it has no solution
-            tight = make_parcels(t.inst, S, t.planner, S["stress_parcels"], t.seed + k)
-            probe = FleetCSP(tight, S, t.planner, t.L, allow_base=0.5, max_factor=1.2).backtracking(node_limit=20000, time_limit=5)
-            if not probe["success"] and not probe["aborted"]: break
-        for method in ("backtracking", "min-conflicts"):
-            csp = FleetCSP(tight, S, t.planner, t.L, allow_base=0.5, max_factor=1.2)
-            r = csp.backtracking(node_limit=200000, time_limit=10) if method == "backtracking" else csp.min_conflicts(seed=t.seed, max_steps=8000, time_limit=10)
-            rows.append({"instance": "over-constrained (no solution)", "parcels": len(tight), "method": method, "success": r["success"], "assignments_tried": r["assignments_tried"], "seconds": r["seconds"], "problems": None,
-                         "note": "proved infeasible" if (method == "backtracking" and not r["success"] and not r["aborted"]) else "gave up at its step limit" if not r["success"] else "found a solution"})
-        big = make_parcels(t.inst, S, t.planner, 115, t.seed + 7)
-        for method in ("backtracking", "min-conflicts"):
-            csp = FleetCSP(big, S, t.planner, t.L, allow_base=1.2, max_factor=1.3)
-            r = csp.backtracking(node_limit=400000, time_limit=10) if method == "backtracking" else csp.min_conflicts(seed=t.seed, max_steps=40000, time_limit=10)
-            rows.append({"instance": "scaling test (115 parcels)", "parcels": 115, "method": method, "success": r["success"], "assignments_tried": r["assignments_tried"], "seconds": r["seconds"], "problems": len(csp.check(r["assignment"])) if r["success"] else None,
-                         "note": "" if r["success"] else ("hit the time limit" if r["aborted"] else "no solution")})
-        return {"rows": rows, "constraints": C.constraint_table(S, "fuel"), "slot_length": t.L, "max_per_vehicle": FleetCSP(daily, S, t.planner, t.L).max_per}
-    return stamped(cached("csp", build))
-
-
->>>>>>> origin/main
 @router.post("/api/tower/csp/solve")
 def csp_solve(req: CspReq):
     t = tower(); S = t.settings

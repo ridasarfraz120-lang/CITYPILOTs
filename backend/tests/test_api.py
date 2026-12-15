@@ -104,7 +104,6 @@ def test_instance_params_follow_the_map():
     c.post("/api/instance/use", json={"which": "official"})
     o = c.get("/api/instance").json()["params"]
     assert o["from"] == "map" and o["size"] == c.get("/api/instance").json()["rows"] and 0 <= o["water"] <= 100 and o["id_sum"] > 0
-<<<<<<< HEAD
 
 
 def test_tower_graphs_render_and_are_cached():
@@ -114,5 +113,3 @@ def test_tower_graphs_render_and_are_cached():
         r = c.get(f"/api/tower/graph/{name}"); assert r.status_code == 200 and r.content[:4] == sig
     r = c.get("/api/tower/graph/t3_risk.png"); assert c.get("/api/tower/graph/t3_risk.png", headers={"if-none-match": r.headers["etag"]}).status_code == 304
     assert c.get("/api/tower/graph/nope.png").status_code == 404
-=======
->>>>>>> origin/main

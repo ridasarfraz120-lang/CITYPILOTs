@@ -113,7 +113,6 @@ def test_rival_arena_is_bigger_than_the_7x7_window():
         assert rep["arena"] == size and rep["walls"] > 0 and rep["summary"]["games"] == 30
         assert all(r["alphabeta_no_ordering"] <= r["minimax_nodes"] for r in rep["pruning"])
         tr = RT.play_trace(INST, seed=2, arena=size); assert tr["window"] == size and tr["frames"][-1].get("event")
-<<<<<<< HEAD
 
 
 def test_the_three_rivals_play_by_different_rules():
@@ -135,5 +134,3 @@ def test_csp_live_stream_reports_every_step_and_matches_the_table():
     kinds = [e["event"] for e in ev]
     assert kinds[:2] == ["preparing", "start"] and kinds[-1] == "result" and kinds.count("progress") >= 14
     assert ev[-1]["success"] and ev[-1]["problems"] == [] and max(e["assigned"] for e in ev if e["event"] == "progress") == len(ev[1]["parcels"])
-=======
->>>>>>> origin/main

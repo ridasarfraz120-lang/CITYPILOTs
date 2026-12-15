@@ -8,7 +8,6 @@ from .rival_game import RivalGame
 
 
 def rival_choose_move(rival_game, a, r, depth):
-<<<<<<< HEAD
     """The rival searches `depth` plies with Alpha-Beta using ITS OWN weights. Many moves often tie (for example when every line already ends in the same
     win), so ties are broken by the rival's own evaluation of the position right after the move - that is what makes a chaser, a blocker and an
     interceptor play differently instead of all taking the first legal move."""
@@ -17,12 +16,6 @@ def rival_choose_move(rival_game, a, r, depth):
         v = alpha_beta(rival_game, a, m, depth - 1, True, -math.inf, math.inf, {"nodes": 0})
         k = (v, rival_game.evaluate(a, m))
         if k < bk: best, bk = m, k
-=======
-    best, bv = None, math.inf
-    for m in rival_game.legal_moves(r):
-        v = alpha_beta(rival_game, a, m, depth - 1, True, -math.inf, math.inf, {"nodes": 0})
-        if v < bv: best, bv = m, v
->>>>>>> origin/main
     return best
 
 
@@ -35,15 +28,9 @@ def play_one_game(agent_game, rival_game, a0, r0, agent_depth, rival_depth, slip
             others = [m for m in agent_game.legal_moves(a) if m != move]
             if others: move = rng.choice(others); slips += 1
         a = move
-<<<<<<< HEAD
         if rival_game.is_terminal(a, r): return ("win" if rival_game.terminal_value(a, r) > 0 else "loss"), turn, slips          # the real rules are the rival's
         r = rival_choose_move(rival_game, a, r, rival_depth)
         if rival_game.is_terminal(a, r): return ("win" if rival_game.terminal_value(a, r) > 0 else "loss"), turn, slips
-=======
-        if agent_game.is_terminal(a, r): return ("win" if agent_game.terminal_value(a, r) > 0 else "loss"), turn, slips
-        r = rival_choose_move(rival_game, a, r, rival_depth)
-        if agent_game.is_terminal(a, r): return ("win" if agent_game.terminal_value(a, r) > 0 else "loss"), turn, slips
->>>>>>> origin/main
     return "draw", max_turns, slips
 
 

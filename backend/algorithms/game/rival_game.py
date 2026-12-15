@@ -14,13 +14,10 @@ class RivalGame:
     def __init__(self, window_size, parcel_cell, evaluation_weights, blocked_cells=()):
         self.window_size, self.parcel_cell = window_size, tuple(parcel_cell)
         self.weights, self.blocked_cells = evaluation_weights, set(map(tuple, blocked_cells))
-<<<<<<< HEAD
         # a game built with one of the rival's weight sets plays by that rival's rules; our own game (our weights) assumes the worst case: it can be caught AND beaten to the parcel
         self.rival_type = next((k for k, v in RIVAL_TYPE_WEIGHTS.items() if v == evaluation_weights), None)
         self.rival_catches = self.rival_type != "blocker"          # chaser and interceptor win by touching us; the blocker never wins by touching
         self.rival_takes_parcel = self.rival_type in (None, "interceptor")  # only the interceptor wins by reaching the parcel first (our own worst-case game too); chaser ignores it, blocker only delays us
-=======
->>>>>>> origin/main
 
     def legal_moves(self, pos):
         out = []
@@ -31,7 +28,6 @@ class RivalGame:
         return out
 
     def is_terminal(self, a, r):
-<<<<<<< HEAD
         return a == self.parcel_cell or (self.rival_takes_parcel and r == self.parcel_cell) or (self.rival_catches and a == r)
 
     def terminal_value(self, a, r):
@@ -55,23 +51,4 @@ RIVAL_TYPE_WEIGHTS = {
     "chaser":      {"race_lead": 0.0, "keep_away": 3.0, "progress": 0.0, "mobility": 0.0, "in_way": 0.0},
     "interceptor": {"race_lead": 3.0, "keep_away": 0.0, "progress": 0.0, "mobility": 0.0, "in_way": 0.5},
     "blocker":     {"race_lead": 0.0, "keep_away": 0.0, "progress": 0.0, "mobility": 1.5, "in_way": 3.0},
-=======
-        return a == self.parcel_cell or r == self.parcel_cell or a == r
-
-    def terminal_value(self, a, r):
-        return self.LOSS_VALUE if (a == r or r == self.parcel_cell) else self.WIN_VALUE
-
-    def evaluate(self, a, r):
-        """4 weighted features: race_lead (who is closer to the parcel), keep_away (distance to rival),
-        progress (own distance to parcel), mobility (not cornered). Higher = better for the agent."""
-        da, dr_, dar = manhattan(a, self.parcel_cell), manhattan(r, self.parcel_cell), manhattan(a, r)
-        w = self.weights
-        return (w["race_lead"] * (dr_ - da) + w["keep_away"] * dar + w["progress"] * (-da) + w["mobility"] * len(self.legal_moves(a)))
-
-
-RIVAL_TYPE_WEIGHTS = {
-    "chaser":      {"race_lead": 0.0, "keep_away": 3.0, "progress": 0.0, "mobility": 0.0},
-    "interceptor": {"race_lead": 3.0, "keep_away": 0.0, "progress": 0.0, "mobility": 0.0},
-    "blocker":     {"race_lead": 1.5, "keep_away": 1.5, "progress": 0.0, "mobility": 0.0},
->>>>>>> origin/main
 }
